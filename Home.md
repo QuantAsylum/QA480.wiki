@@ -29,5 +29,7 @@ The QA480 user interface is shown below:
 In the UI, you may adjust the attenuator and/or gain. Both can be combined to deliver an output from +18 dBV to -57 dBV.
 
 **Opening the QA480**
-You might need to open your QA480 to make modifications. For example, you might want the oscillator and notch to target 2 kHz or 10 kHz. 
+You might need to open your QA480 to make modifications. For example, you might want the oscillator and notch to target 2 kHz or 10 kHz. Or you might want to change the nominal output voltage. 
+
+The lid can be removed from the QA480 by removing the top two hex screws on the front panel, and then removing the 6 flathead screws on the sides. There are 3 flatheads on the left side and 3 flatheads on the right side.
 
