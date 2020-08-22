@@ -4,7 +4,7 @@ The QA480 is a precision oscillator that should deliver better than -140 dB (100
 
 * USB Powered. While it's straightforward to find precision oscillators on ebay, these oscillators usually require a very low-noise supply to achieve their rated performance. The QA480 is powered from USB, requires about 330 mA, and is isolated from the PC. 
 
-* Integrated Attenuator. While it is interesting to have an oscillator with killer specs at a particular level, the utility is somewhat low as most equipment will require a level that differs from the output of the oscillator. The QA480 features 0 or +12 dBV of gain on the output, and up to 63 dB of attenuation, programmable in 1 dB steps.
+* Integrated Attenuator. While it is interesting to have an oscillator with killer specs at a particular level, the utility is somewhat low as most equipment will require a level that differs from the output of the oscillator. The QA480 features 0 or +12 dBV of gain on the output, and up to 63 dB of attenuation, programmable in 1 dB steps. Combined, this gives an output range of +18 to -57 dBV. 
 
 * Programmable. The QA480 attenuator output can be set by your application, facilitating automated measurements. The QA480 appears as a REST server with a simple interface. For example, to set the QA480 output to 4 dBV, you would issue the following HTTP PUT from your application:
 
