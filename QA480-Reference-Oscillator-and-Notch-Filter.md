@@ -74,4 +74,30 @@ The as-built value for the R43 is 24.9K. The table below shows how the output wi
 ![image](https://user-images.githubusercontent.com/27789827/90944106-c9b56600-e3d1-11ea-8ad7-d1347b7a89c7.png)
 
 ## Verifying Performance
-The first step to verifying performance is to power the unit via USB and let it warm up for a minute or two. When first turned on, the oscillator output will overshoot its target and could go to very high levels (+18 dBV). If that might be harmful to the DUT, then make sure you immediately set the attenuator to minimize the output OR that you disconnect the DUT.
+The first step to verifying performance of the QA480 is to plug in the USB and let the QA480 warm up for a minute or two. When first turned on, the oscillator output will overshoot its target and could go to very high levels (+18 dBV). If that might be harmful to the DUT, then make sure you immediately adjust the QA480's output attenuator to minimize the output OR that you disconnect the DUT.
+
+### Amplitude
+After warmup, connect the QA480 1 kHz output to the QA401 L+ input, and short the L- input on the QA401 with a 50 or 75 ohm shorting block. Then, do the following:
+
+1) In the QA401 application, issue File->Reset Startup Defaults to get to a known state
+2) Select the +6 dBV input range
+3) Select the FlatTop window function
+4) In the QA480 application, press the Atten = 0 dB button to set a 6 dBV output.
+
+At this point, verify the reported output of the QA480 is reported by the QA401 at 6 +/- 0.5 dB
+
+### Frequency Drift
+
+Keep the same settings as above, but increase the FFT size to 256K on the QA401. Select Visualizers->Wow and Flutter and select the 0.1 Hz/Div button setting. Allow a few cycles of updates to run with the setup undisturbed. The Wow and Flutter visualizer will plot the frequency over time for the QA480. 
+
+![image](https://user-images.githubusercontent.com/27789827/90960581-6706ad80-e457-11ea-9deb-7506dabfa757.png)
+
+Verify that the plot is showing a very stable frequency over the 5+ seconds of acquisition (256K FFT/48K sample rate yields = 5.33 seconds). Note the average frequency shown in the wow and flutter tool. You will need this in the step below.
+
+## Notch Sweep
+Keep the same settings as used above. Connect the L+ output of the QA401 to the Notch Input of the QA480.
+
+1) Press the FreqResponse button on the QA401
+2) Control+Click on the FreqResponse button to the open 
+
+1) On the QA401
