@@ -47,9 +47,21 @@ The QA480 requires some tuning at the factory. This tuning is done by changing r
 
 ![image](https://user-images.githubusercontent.com/27789827/90943153-78a37300-e3cd-11ea-962b-bbd5a139a6d4.png)
 
+**R33**
+
 R33 sets the LED bias current. The LED is part of a photocoupler. On the input of the photocoupler is an LED, and on the output of the photocoupler is a CdS cell. By changing the LED current, you change the LED brightness and that changes the CdS cell resistance. The CdS resistance sets the loop gain. The loop gain needs to be exactly 1.0000000, otherwise the output will eventually die-out or saturate. The photocoupler is an [NSL-32SR2](https://www.digikey.com/product-detail/en/advanced-photonix/NSL-32SR2/NSL-32SR2-ND/5039808). As the LED current increases, the resistance of the CdS cell decreases.
 
 The LED current can be checked by measuring the voltage on TP9. This voltage is the voltage across a resistor (412 ohms) that is in series with the LED. The target LED current is 5 mA, which gives 0.005*412 = 2.06V. The acceptable range is 4-6 mA, which means you want to see a voltage of 1.65V to 2.47V on this test point. The ground reference for the measurement can be the shell of a front-panel BNC connector.
 
 IF you measure TP9 and the voltage is greater than 2.47V, you can bring it down by decreasing the value of R33. The value can be read from the resistor currently installed in R33. This value will typically be between 1 and 20 ohms. And a 9.1ohm resistor will be marked with "9R1". The sensitivity is fairly high here. For example, if you measure 3.3V with a 9.1 ohm resistor, then an 8.2 ohm will yield 2.13V. So, before changing this resistor make sure you have a range of resistors, roughly 0.5 to 1 ohm apart in value.
 
+**R43**
+
+The output amplitude can be adjusted by changing R43. This resistor will have been changed to adjust the nominal output to 6.0 dBV, +/- 0.5 dB. When measuring output amplitude, you want to ensure you are using FlatTop windowing and a larger FFT size. The FlatTop window has minimum ripple and a wider bandwidth that will ensure the amplitude is accurate even if the frequency falls between two bins.
+
+The as-built value for the R43 is 24.9K. The table below shows how the output will vary with different values for R43. The scaling is linear, so if your output is 10% low, then just increase the value of R43 by 10%. The value of R43 will have been adjusted by the factory to achieve the 6 dBV +/- 0.5 dB output window
+
+![image](https://user-images.githubusercontent.com/27789827/90944106-c9b56600-e3d1-11ea-8ad7-d1347b7a89c7.png)
+
+** Verifying Performance **
+The first step to verifying performance is to power the unit via USB and let it warm up. After a minute or two of warmup
