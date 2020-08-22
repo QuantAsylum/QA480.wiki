@@ -12,6 +12,8 @@ The QA480 is a precision oscillator that should deliver better than -140 dB (100
 
 * Integrated notch. A well characterized notch is included to permit precise measurements on audio analyzers. 
 
+* Size. The QA480 is 177mm wide, 97mm deep (116 mm including BNCs), and 44mm high. Combined with the QA401, you can easily carry a test setup in a backpack that will allow you to confirm operation of a DUT down to roughly -140 dB THD and -120 THD+N. 
+
 ## Schematics
 
 The schematic for the QA480 oscillator section is located [HERE](https://github.com/QuantAsylum/QA480/files/5112603/Osc.pdf).
