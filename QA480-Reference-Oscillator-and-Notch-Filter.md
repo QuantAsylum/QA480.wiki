@@ -98,6 +98,32 @@ Verify that the plot is showing a very stable frequency over the 5+ seconds of a
 Keep the same settings as used above. Connect the L+ output of the QA401 to the Notch Input of the QA480.
 
 1) Press the FreqResponse button on the QA401
-2) Control+Click on the FreqResponse button to the open 
+2) Control+Click on the FreqResponse button and set the amplitude to -12 dBV
+3) Inside that same dialog, set "Smoothing (octaves)" to "None"
 
-1) On the QA401
+Wait for a few cycles to run (remember, you should be at 256K FFT size). You should see a plot as below. This plot is a frequency sweep of the notch. 
+
+![image](https://user-images.githubusercontent.com/27789827/90960753-b5687c00-e458-11ea-9d00-5e26515da99a.png)
+
+After verifying the notch shape is as expected, stop the QA401 and select the File->Export Data->Export Notch User Weighting. Here, you need to enter the average frequency measured by the Wow and Flutter tool. Specify a meaningful file name, and then press "Export". You will see some key parameters of the notch. 
+
+![image](https://user-images.githubusercontent.com/27789827/90960830-42133a00-e459-11ea-9da1-6ba5be6f8cbe.png)
+
+Next, go back to the QA401 application, open the User Weighting context menu (control+click on the User weighting button) and specify the file you just exported:
+
+![image](https://user-images.githubusercontent.com/27789827/90960878-9b7b6900-e459-11ea-878f-be6fa3782129.png)
+
+Click OK and run the QA401 again. You should see a notch frequency response that appears as below. What is important here is that the amplitude at the center of the notch (1 kHz) is boosted to be 0 dB, as are the 2H, 3H, etc. In other words, what you see below is the notch response being de-warped to accurately show the fundamental and harmonics as if the notch weren't present.
+
+![image](https://user-images.githubusercontent.com/27789827/90960905-ded5d780-e459-11ea-9789-a4f17f8e5378.png)
+
+In the plot above, remember we have the L+ output of the QA401 routed to the Notch Input. Remove the L+ output from the QA401 and connect it to the Oscillator Output on the QA480. So, the signal chain now appears as QA480 Osc Output -> Notch Input and Notch Output -> QA401 L+ input.
+
+Next, take the QA401 out of Frequency Response mode by pressing the RMS, THD and THD+N buttons (any of those 3 will do it, but we want to to show all 3 measurements). 
+
+1. On the QA401 application, adjust the Y Max so the top of the graph is 30 dBV.
+2. Control+click on the dBR button and press the "Set Display Peak to 0 dB". 
+
+You should be looking at a plot similar to below:
+
+![image](https://user-images.githubusercontent.com/27789827/90961052-f792bd00-e45a-11ea-87dc-7c6af0a70236.png)
