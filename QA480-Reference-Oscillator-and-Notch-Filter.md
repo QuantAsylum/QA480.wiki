@@ -34,7 +34,7 @@ The *LINK* LED indicates the QA480 is communicating with the QA480 application r
 
 The *Notch Bypass* LED indicates the notch is bypassed. Bypassing the notch is useful if you'd like to look at the spectrum without the influence of the notch without having to re-wire. 
 
-**User Interface**
+## User Interface
 
 The QA480 user interface is shown below:
 ![image](https://user-images.githubusercontent.com/27789827/90939771-7dfac080-e3c1-11ea-9f04-506be978ff84.png)
@@ -43,7 +43,7 @@ In the UI, you may adjust the attenuator and/or gain. Both can be combined to de
 
 You can find the setup program for the latest QA480 application at the link [here](https://github.com/QuantAsylum/QA480/releases).
 
-**Opening the QA480**
+## Opening the QA480
 
 You might need to open your QA480 to make modifications. For example, you might want the oscillator and notch to target 2 kHz or 10 kHz. Or you might want to change the nominal output voltage. 
 
@@ -51,13 +51,13 @@ The lid can be removed from the QA480 by removing the top two hex screws on the 
 
 Be very careful when re-installing the screws. Make sure they are perpendicular to the case before turning, otherwise you might cross thread. Also, do not overtighten or you may strip the threads out. You should stop tightening once the screw has seated and you feel a slight resistance. If you do strip the threads, a dab of threadlocker can be used to keep the screw in place. 
 
-**Factory Tuning**
+## Factory Tuning
 
 The QA480 requires some tuning at the factory. This tuning is done by changing resistors. The two resistors of interest are R33 and R43, and their location is shown in the picture below. Both are 0805 resistors.
 
 ![image](https://user-images.githubusercontent.com/27789827/90943153-78a37300-e3cd-11ea-962b-bbd5a139a6d4.png)
 
-**R33**
+### R33
 
 R33 sets the LED bias current. The LED is part of a photocoupler. On the input of the photocoupler is an LED, and on the output of the photocoupler is a CdS cell. By changing the LED current, you change the LED brightness and that changes the CdS cell resistance. The CdS resistance sets the loop gain. The loop gain needs to be exactly 1.0000000, otherwise the output will eventually die-out or saturate. The photocoupler is an [NSL-32SR2](https://www.digikey.com/product-detail/en/advanced-photonix/NSL-32SR2/NSL-32SR2-ND/5039808). As the LED current increases, the resistance of the CdS cell decreases.
 
@@ -65,7 +65,7 @@ The LED current can be checked by measuring the voltage on TP9. This voltage is 
 
 IF you measure TP9 and the voltage is greater than 2.47V, you can bring it down by decreasing the value of R33. The value can be read from the resistor currently installed in R33. This value will typically be between 1 and 20 ohms. And a 9.1ohm resistor will be marked with "9R1". The sensitivity is fairly high here. For example, if you measure 3.3V with a 9.1 ohm resistor, then an 8.2 ohm will yield 2.13V. So, before changing this resistor make sure you have a range of resistors, roughly 0.5 to 1 ohm apart in value.
 
-**R43**
+### R43
 
 The output amplitude can be adjusted by changing R43. This resistor will have been changed to adjust the nominal output to 6.0 dBV, +/- 0.5 dB. When measuring output amplitude, you want to ensure you are using FlatTop windowing and a larger FFT size. The FlatTop window has minimum ripple and a wider bandwidth that will ensure the amplitude is accurate even if the frequency falls between two bins.
 
@@ -73,5 +73,5 @@ The as-built value for the R43 is 24.9K. The table below shows how the output wi
 
 ![image](https://user-images.githubusercontent.com/27789827/90944106-c9b56600-e3d1-11ea-8ad7-d1347b7a89c7.png)
 
-** Verifying Performance **
-The first step to verifying performance is to power the unit via USB and let it warm up. After a minute or two of warmup
+## Verifying Performance
+The first step to verifying performance is to power the unit via USB and let it warm up for a minute or two. When first turned on, the oscillator output will overshoot its target and could go to very high levels (+18 dBV). If that might be harmful to the DUT, then make sure you immediately set the attenuator to minimize the output OR that you disconnect the DUT.
