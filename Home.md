@@ -1,18 +1,26 @@
-**QA480 Operation and Use**
+## QA480 Operation and Use
 
 The QA480 is a precision oscillator that should deliver better than -140 dB (100 PPB) for THD, and better than -120 dB for THD+N. Most compelling about the QA480 are the following:
 
-* USB Powered. While it's straightforward to find precision oscillators on ebay, these oscillators usually require a very low-noise supply to achieve their rated performance. The QA480 is powered from USB, requires about 330 mA, and is isolated from the USB power. 
+* USB Powered. While it's straightforward to find precision oscillators on ebay, these oscillators usually require a very low-noise supply to achieve their rated performance. The QA480 is powered from USB, requires about 330 mA, and is isolated from the PC. 
 
 * Integrated Attenuator. While it is interesting to have an oscillator with killer specs at a particular level, the utility is somewhat low as most equipment will require a level that differs from the output of the oscillator. The QA480 features 0 or +12 dBV of gain on the output, and up to 63 dB of attenuation, programmable in 1 dB steps.
 
-* Programmable. The QA480 attenuator can be set by your application, facilitating automated measurements. The QA480 appears as a REST server with a simple interface. For example, to set the QA480 output to 4 dBV, you would issue the following HTTP PUT from your application:
+* Programmable. The QA480 attenuator output can be set by your application, facilitating automated measurements. The QA480 appears as a REST server with a simple interface. For example, to set the QA480 output to 4 dBV, you would issue the following HTTP PUT from your application:
 
 ```HTTP PUT http://localhost:9480/Settings/Level/4```
 
 * Integrated notch. A well characterized notch is included to permit precise measurements on audio analyzers. 
 
-**Front Panel**
+## Schematics
+
+The schematic for the QA480 oscillator section is located [HERE](https://github.com/QuantAsylum/QA480/files/5112603/Osc.pdf).
+
+The schematic for the QA480 notch section is located [HERE](https://github.com/QuantAsylum/QA480/files/5112603/Osc.pdf).
+
+The schematics are provided so that you can tune the oscillator and notch as needed. Generally, there shouldn't be a need to tune any further for 1 kHz operation. But if you want to re-target for another frequency, the schematics should make that possible. 
+
+## Front Panel
 
 The QA480 front panel is shown below:
 
