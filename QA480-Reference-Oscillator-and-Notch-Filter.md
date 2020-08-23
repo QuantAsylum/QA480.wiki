@@ -124,6 +124,40 @@ Next, take the QA401 out of Frequency Response mode by pressing the RMS, THD and
 1. On the QA401 application, adjust the Y Max so the top of the graph is 30 dBV.
 2. Control+click on the dBR button and press the "Set Display Peak to 0 dB". 
 
-You should be looking at a plot similar to below:
+You should be looking at a plot similar to below. Note the THD is better than -140 dB and the THD+N is better than -120 dB.
 
 ![image](https://user-images.githubusercontent.com/27789827/90961052-f792bd00-e45a-11ea-87dc-7c6af0a70236.png)
+
+### Automating Measurements
+
+Beginning in release 1.917 of the QA401 application, there's now the ability to sweep the output from the QA480 programmatically using the plug-in shown below:
+
+![image](https://user-images.githubusercontent.com/27789827/90981556-90d2d980-e516-11ea-9d53-993f34ddd587.png)
+
+The options for the plug-in are shown below. In order to sweep the full range output of the QA480, you would specify -57 dBV to 18 dBV. You can check the box if you'd like to run THD+N, otherwise THD will run by default. 
+
+![image](https://user-images.githubusercontent.com/27789827/90981578-ad6f1180-e516-11ea-9a5e-4b0cc0c5fc19.png)
+
+Below, three runs for THD and THD+N are shown for unit MEE. The FFT was size 256K.
+
+![image](https://user-images.githubusercontent.com/27789827/90981772-c75d2400-e517-11ea-80b9-5a8cb301021d.png)
+
+![image](https://user-images.githubusercontent.com/27789827/90981781-d17f2280-e517-11ea-8b35-58bc67a64d2e.png)
+
+There will be a slight difference for Hann versus Flattop window selection. The plot below shows a THD sweep with FlatTop (slightly worse) versus Hann. 
+
+![image](https://user-images.githubusercontent.com/27789827/90981849-258a0700-e518-11ea-9a01-5689e4b0a165.png)
+
+## Other Posts of Interest
+
+Some other posts on the QA480 are linked below. These might be interesting if you are interested in learning about the evolution:
+
+[Blog: Introducing the QA480](https://quantasylum.com/blogs/news/introducing-the-qa480)
+
+[Forum: Introducing the QA480](https://forum.quantasylum.com/t/introducing-the-qa480/138)
+
+[Forum: Oscillator + Notch RevD](https://forum.quantasylum.com/t/osc-notch-rev-d/85)
+
+[Forum: Notch Filter Hardware RevC](https://forum.quantasylum.com/t/notch-filter-hardware-revc/60)
+
+[
