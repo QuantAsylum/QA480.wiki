@@ -45,11 +45,11 @@ You can find the setup program for the latest QA480 application at the link [her
 
 ## Opening the QA480
 
-You might need to open your QA480 to make modifications. For example, you might want the oscillator and notch to target 2 kHz or 10 kHz. Or you might want to change the nominal output voltage. 
+In general, you do not need to open your QA480. It has been trimmed at the time of manufacture. But, you might want to open your QA480 to make modifications. For example, you might want the oscillator and notch to target 2 kHz or 10 kHz. Or you might want to change the nominal output voltage. 
 
-The lid can be removed from the QA480 by removing the top two hex screws on the front panel, and then removing the 6 flathead screws on the sides. There are 3 flatheads on the left side and 3 flatheads on the right side.
+The lid can be removed from the QA480 by removing the upper two hex screws on the front panel (there are 4 total, but only the two upper need to be removed), and then removing the 6 flathead screws on the sides (there are 3 flatheads on the left side and 3 flatheads on the right side).
 
-Be very careful when re-installing the screws. Make sure they are perpendicular to the case before turning, otherwise you might cross thread. Also, do not overtighten or you may strip the threads out. You should stop tightening once the screw has seated and you feel a slight resistance. If you do strip the threads, a dab of threadlocker can be used to keep the screw in place. 
+Be very careful when re-installing the screws. Make sure they are perpendicular to the case before turning, otherwise you might cross thread. Also, do not overtighten or you may strip the threads. You should stop tightening once the screw has seated and you feel a slight resistance. If you do strip the threads, a dab of threadlocker can be used to keep the screw in place. 
 
 ## Factory Tuning
 
