@@ -18,7 +18,7 @@ The QA480 is a precision oscillator that should deliver better than -140 dB (100
 
 The schematic for the QA480 oscillator section is located [HERE](https://github.com/QuantAsylum/QA480/files/5112603/Osc.pdf).
 
-The schematic for the QA480 notch section is located [HERE](https://github.com/QuantAsylum/QA480/files/5112603/Osc.pdf).
+The schematic for the QA480 notch section is located [HERE](https://github.com/QuantAsylum/QA480/files/5133126/Notch.pdf).
 
 The schematics are provided so that you can tune the oscillator and notch as needed. Generally, there shouldn't be a need to tune any further for 1 kHz operation. But if you want to re-target for another frequency, the schematics should make that possible. 
 
